@@ -240,7 +240,8 @@ const tot=a=>(a||[]).reduce((s,v)=>s+(v||0),0);
 
 /* ================= 3D ================= */
 const wrap=$('wrap');
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){document.querySelector('#ovStart .card').innerHTML='<h2>Kein 3D möglich</h2><p>Dieser Browser kann leider keine 3D-Grafik anzeigen. Probier es in Safari oder Chrome auf dem Handy, oder spiel die 2D-Version.</p><a href="2d/"><button style="width:100%">Zur 2D-Version</button></a>';throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 wrap.prepend(renderer.domElement);const cvs=renderer.domElement;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#8fd3e6');scene.fog=new THREE.Fog('#8fd3e6',9,26);
 const camera=new THREE.PerspectiveCamera(55,1,.03,80);camera.position.set(0,3,3);
