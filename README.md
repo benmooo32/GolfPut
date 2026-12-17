@@ -1,6 +1,6 @@
 # Putt-Paradies 3D
 
-3D-Minigolf-Partyspiel im Browser. Die Strecke startet leer: Jede Runde hängt jeder Spieler ein Streckenstück an (Gerade, Kurve, Rampe, Windrad, Engstelle, Slalom, Sand, Teich, Turbo, Bumper), dann spielen alle die ganze Bahn bis zum Loch.
+3D-Minigolf-Partyspiel im Browser. Die Strecke startet leer. Jede Runde liegt ein gemeinsamer Pool mit Teilen aus, wer zuerst tippt, bekommt das Teil. Streckenstücke (Gerade, Kurven, Rampen) verlängern die Bahn, Fallen (Windrad, Bumper, Engstelle, Slalom, Sand, Teich, Turbo) setzt man auf ein beliebiges Stück. Danach spielen alle die ganze Bahn bis zum Loch.
 
 - Online mit Freunden: Raum erstellen und Link teilen (keine Anmeldung nötig)
 - Oder abwechselnd auf einem Handy
