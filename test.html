@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Broker-Test</title><pre id="o"></pre><script src="mqtt.min.js"></script><script>
-const B=[['emqx','wss://broker.emqx.io:8084/mqtt',{}],['hivemq','wss://broker.hivemq.com:8884/mqtt',{}],['shiftr','wss://public.cloud.shiftr.io',{username:'public',password:'public'}],['mosquitto','wss://test.mosquitto.org:8081',{}]];
-const o=document.getElementById('o');const log=s=>o.textContent+=s+'\n';
-for(const [n,u,opt] of B){const t0=Date.now();const c=mqtt.connect(u,{...opt,reconnectPeriod:0,connectTimeout:8000});
-c.on('connect',()=>{const tp='pptest/'+Math.random().toString(36).slice(2);c.subscribe(tp,()=>{c.publish(tp,'x',{retain:true})});c.on('message',()=>{log(n+': OK '+(Date.now()-t0)+'ms');c.publish(tp,'',{retain:true});c.end()})});
-c.on('error',e=>log(n+': ERR '+e.message));c.on('close',()=>log(n+': closed'));}
-</script>

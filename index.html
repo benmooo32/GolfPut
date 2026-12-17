@@ -139,7 +139,7 @@ ul.pl li{display:flex;align-items:center;gap:8px;font-weight:600}
 {
 const W=100,H=160,BR=2.1,CUP=3.2,MAXV=175,MAXS=10;
 const COLORS=['#ffffff','#ffd23f','#3ec5ff','#ff5fa2','#b388ff','#7dff9a','#ff9f43','#c8d6e5'];
-const BROKER='wss://broker.emqx.io:8084/mqtt',TOP='puttparadies2/';
+const BROKER='wss://public.cloud.shiftr.io',TOP='puttparadies2/';
 const PT={
  wall:{n:'Wand',d:'Kurz und fies',w:26,h:5},
  long:{n:'Lange Wand',d:'Sperrt viel ab',w:44,h:5},
@@ -263,7 +263,7 @@ function goOnline(code){saveName();G.mode='online';G.code=code;P=[newPlayer(myNa
  $('ovStart').hidden=true;$('roomCode').textContent=code.toUpperCase();$('lobbyNote').textContent='Verbinde mit dem Raum …';$('ovLobby').hidden=false;renderLobby();renderUI();
  if(!window.mqtt){$('lobbyNote').textContent='Online ist gerade nicht verfügbar. Lade die Seite neu oder spiel auf einem Handy.';return}
  const T=TOP+code+'/';
- try{mq=mqtt.connect(BROKER,{clientId:myId+'_'+Date.now().toString(36),clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:10000,will:{topic:T+'p/'+myId,payload:'',retain:true,qos:0}})}catch(e){$('lobbyNote').textContent='Online ist gerade nicht verfügbar.';return}
+ try{mq=mqtt.connect(BROKER,{clientId:myId+'_'+Date.now().toString(36),username:'public',password:'public',clean:true,keepalive:30,reconnectPeriod:2500,connectTimeout:10000,will:{topic:T+'p/'+myId,payload:'',retain:true,qos:0}})}catch(e){$('lobbyNote').textContent='Online ist gerade nicht verfügbar.';return}
  mq.on('connect',()=>{$('lobbyNote').textContent='';mq.subscribe([T+'p/+',T+'state']);pushPresence(true);setTimeout(()=>{if(!stateSeen&&isHost()){newCourse();G.phase='lobby';pubState()}renderLobby()},1800)});
  mq.on('reconnect',()=>{$('lobbyNote').textContent='Verbinde …'});
  mq.on('error',()=>{$('lobbyNote').textContent='Verbindung klappt gerade nicht. Ich versuche es weiter …'});
